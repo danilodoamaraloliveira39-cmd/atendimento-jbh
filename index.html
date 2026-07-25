@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JBH TELECOMUNICAÇÃO - Especialistas em construção e manutenção de redes de telecomunicações, instalações elétricas e transporte de carga.">
+    <title>JBH TELECOMUNICAÇÃO - Infraestrutura e Redes</title>
+    <style>
+        :root {
+            --primary: #0a3d62; /* Azul Marinho Profundo */
+            --secondary: #3c6382; /* Azul Médio */
+            --accent: #00d2ff; /* Azul Ciano Tecnológico */
+            --dark: #071e3d;
+            --light: #f1f2f6;
+            --white: #ffffff;
+            --gray: #7f8c8d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: var(--white);
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 25px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--dark);
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 210, 255, 0.4);
+            background: var(--white);
+        }
+
+        /* Services */
+        .services {
+            padding: 100px 0;
+            background: var(--light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            transition: 0.4s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: var(--light);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        /* Stats/Info */
+        .info-section {
+            padding: 100px 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .info-text h2 {
+            font-size: 36px;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+
+        .legal-card {
+            background: var(--primary);
+            color: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .legal-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .legal-item:last-child { border: none; }
+
+        .legal-item label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: #ecf0f1;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 20px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-h4 {
+            color: var(--white);
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li { margin-bottom: 12px; }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--accent); }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(7, 30, 61, 0.9);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: var(--white);
+            margin: 5% auto;
+            padding: 50px;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 25px;
+            top: 25px;
+            font-size: 30px;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-link {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 35px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            text-decoration: none;
+            z-index: 1500;
+            transition: 0.3s;
+        }
+
+        .whatsapp-link:hover { transform: scale(1.1); }
+
+        @media (max-width: 992px) {
+            .info-grid, .footer-content { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 38px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <a href="#" class="logo">JBH <span>TELECOM</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#empresa">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Construindo o Futuro das Telecomunicações</h1>
+            <p>Especialistas em infraestrutura de rede, estações de telecom e engenharia elétrica com logística integrada.</p>
+            <a href="https://wa.me/5511999999999" class="btn btn-primary">Falar com Especialista</a>
+        </div>
+    </section>
+
+    <section class="services" id="servicos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossas Soluções</h2>
+                <p>Infraestrutura robusta para um mundo conectado.</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <div class="icon-box">📡</div>
+                    <h3>Redes de Telecom</h3>
+                    <p>Construção e implantação de estações e redes de telecomunicações de alta tecnologia. (CNAE 42.21-9-04)</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box">🔧</div>
+                    <h3>Manutenção</h3>
+                    <p>Serviços especializados de manutenção preventiva e corretiva em redes de dados. (CNAE 42.21-9-05)</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box">⚡</div>
+                    <h3>Instalações Elétricas</h3>
+                    <p>Execução de projetos elétricos e manutenção técnica com total segurança. (CNAE 43.21-5-00)</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box">🚚</div>
+                    <h3>Logística e Carga</h3>
+                    <p>Transporte rodoviário de carga intermunicipal e interestadual para suporte operacional. (CNAE 49.30-2-02)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section" id="empresa">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-text">
+                    <h2>Excelência Técnica em Cada Projeto</h2>
+                    <p>A JBH TELECOMUNICAÇÃO LTDA é movida pela inovação e pelo compromisso com a conectividade. Atuamos em grandes projetos de infraestrutura, garantindo que a informação chegue onde for necessária.</p>
+                    <p>Nossa equipe é treinada sob as mais rígidas normas de segurança e qualidade técnica do setor.</p>
+                </div>
+                <div class="legal-card">
+                    <div class="legal-item">
+                        <label>Razão Social</label>
+                        <strong>JBH TELECOMUNICAÇÃO LTDA</strong>
+                    </div>
+                    <div class="legal-item">
+                        <label>CNPJ</label>
+                        <strong>37.071.490/0001-27</strong>
+                    </div>
+                    <div class="legal-item">
+                        <label>Sede Operacional</label>
+                        <strong>Brasil</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a href="#" class="footer-logo">JBH <span>TELECOM</span></a>
+                    <p>Líder em infraestrutura de telecomunicações e serviços elétricos integrados.</p>
+                </div>
+                <div>
+                    <h4 class="footer-h4">Navegação</h4>
+                    <ul class="footer-links">
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#empresa">A Empresa</a></li>
+                        <li><a href="javascript:void(0)" onclick="toggleModal('privacy')">Privacidade</a></li>
+                        <li><a href="javascript:void(0)" onclick="toggleModal('terms')">Termos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-h4">Contato</h4>
+                    <p>Atendimento Comercial:<br>Segunda a Sexta, 08h às 18h</p>
+                    <p style="margin-top: 15px;">Email: contato@jbhtelecom.com.br</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 JBH TELECOMUNICAÇÃO LTDA. CNPJ: 37.071.490/0001-27. Todos os direitos reservados.</p>
+                <p style="margin-top: 10px; font-size: 11px;">Este site é independente e não possui vínculo oficial com plataformas de anúncios como Google Ads ou Facebook Ads.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5511999999999" class="whatsapp-link">💬</a>
+
+    <!-- Modals -->
+    <div id="privacy" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="toggleModal('privacy')">&times;</span>
+            <h2>Política de Privacidade</h2>
+            <hr style="margin: 20px 0; opacity: 0.1;">
+            <p>A JBH TELECOMUNICAÇÃO valoriza a segurança dos seus dados. Esta política explica como tratamos suas informações:</p>
+            <p><strong>1. Coleta de Informações:</strong> Coletamos dados apenas quando você entra em contato via WhatsApp ou e-mail.</p>
+            <p><strong>2. Uso dos Dados:</strong> Suas informações são utilizadas exclusivamente para fins de orçamento e prestação de serviços técnicos.</p>
+            <p><strong>3. Compartilhamento:</strong> Não vendemos ou compartilhamos seus dados com terceiros para fins de marketing.</p>
+            <p><strong>4. Segurança:</strong> Utilizamos protocolos de segurança para proteger todas as comunicações recebidas.</p>
+        </div>
+    </div>
+
+    <div id="terms" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="toggleModal('terms')">&times;</span>
+            <h2>Termos de Uso</h2>
+            <hr style="margin: 20px 0; opacity: 0.1;">
+            <p>Ao utilizar este site, você concorda com os termos abaixo:</p>
+            <p><strong>1. Propriedade Intelectual:</strong> Todo o conteúdo deste site é de propriedade da JBH TELECOMUNICAÇÃO.</p>
+            <p><strong>2. Uso do Site:</strong> Este site deve ser utilizado apenas para consulta de serviços e solicitações de orçamento.</p>
+            <p><strong>3. Responsabilidade:</strong> A JBH não se responsabiliza por problemas técnicos externos que impeçam o acesso ao site.</p>
+            <p><strong>4. Atualizações:</strong> Reservamo-nos o direito de alterar estes termos a qualquer momento.</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            modal.style.display = modal.style.display === "block" ? "none" : "block";
+        }
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
